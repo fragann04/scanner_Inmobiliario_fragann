@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Scanner">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scanner REO — Pisos de banco y subastas en toda España, con la rentabilidad ya calculada</title>
+<title>Scanner Inmobiliario — Pisos de banco y subastas BOE con rentabilidad calculada</title>
 <meta name="description" content="Radar diario de pisos de banco (REO), cartera Sareb y subastas BOE en España con rentabilidad calculada: capital de entrada, cash-on-cash y descuento sobre tasación. Elige tu provincia.">
 <link rel="canonical" href="https://www.scannerinmobiliario.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -55,12 +55,14 @@
 
   /* Cabecera */
   header.top { display:flex; align-items:center; justify-content:space-between;
-    gap:12px; padding:18px clamp(20px,5vw,56px); border-bottom:1px solid var(--border-2);
+    gap:12px; row-gap:10px; flex-wrap:wrap;
+    padding:18px clamp(20px,5vw,56px); border-bottom:1px solid var(--border-2);
     background:var(--bg); position:sticky; top:0; z-index:50; }
   .marca { font-family:var(--tipo-t); font-weight:700; font-size:22px;
     color:var(--text-marca); text-decoration:none; white-space:nowrap; }
   .marca span { color:var(--accent); }
   header.top nav { display:flex; align-items:center; gap:clamp(10px,2vw,18px);
+    flex-wrap:wrap; row-gap:8px; justify-content:flex-end;
     font-size:15px; font-weight:500; }
   a.nav-plano { color:var(--text-2); text-decoration:none; }
   a.nav-plano:hover { text-decoration:underline; }
@@ -190,10 +192,18 @@
     .stats { grid-template-columns:repeat(2,1fr); }
   }
   @media (max-width:520px) {
-    header.top { padding:14px 20px; }
+    /* En movil la cabecera pasa a dos filas: asi caben todos los enlaces
+       sin que la pagina se desplace en horizontal. */
+    header.top { padding:14px 20px; position:static;
+      flex-wrap:wrap; justify-content:center; row-gap:10px; }
+    header.top nav { width:100%; justify-content:center;
+      flex-wrap:wrap; gap:14px; }
     .marca { font-size:19px; }
     a.pill { padding:9px 16px; font-size:13px; }
     a.nav-plano { font-size:14px; }
+    /* .cols.cuatro gana por especificidad a la regla de 860px y se quedaba
+       en dos columnas en pantallas estrechas. */
+    .cols.cuatro { grid-template-columns:1fr; }
   }
 </style>
 <script type="application/ld+json">
@@ -211,8 +221,10 @@
 <body>
 
 <header class="top">
-  <a class="marca" href="#">Scanner<span>REO</span></a>
+  <a class="marca" href="#">Scanner<span>Inmobiliario</span></a>
   <nav>
+    <a class="nav-plano" href="explorar.html" title="Elige tu provincia y explora las oportunidades">Explorar</a>
+    <a class="nav-plano" href="provincias.html" title="Adelanto público de lo que hay en cada provincia">Provincias</a>
     <a class="nav-plano" href="acceso.html" title="¿Ya tienes cuenta? Entra con tu email y tu clave">Acceder</a>
     <a class="pill" href="#alta">Crear acceso gratis</a>
   </nav>
@@ -220,7 +232,7 @@
 
 <section class="hero">
   <div class="wrap estrecho">
-    <h1>Pisos de banco, cartera Sareb y subastas, con la rentabilidad ya calculada</h1>
+    <h1>Scanner Inmobiliario: pisos de banco, cartera Sareb y subastas, con la rentabilidad ya calculada</h1>
     <p class="sub">Un radar automático rastrea el BOE, los portales de los bancos y de
       Sareb, calcula el capital de entrada y el cash-on-cash de cada inmueble, y te lo
       sirve en un <b>explorador web con filtros por provincia y municipio</b>. Entras
