@@ -176,6 +176,7 @@ ESTILO = """
   .cifra { background:#fff; border:1px solid var(--linea); border-radius:10px; padding:14px; }
   .cifra b { display:block; font-size:22px; }
   .cifra span { color:var(--suave); font-size:13px; }
+  .tabla-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 4px; }
   table { width:100%; border-collapse:collapse; background:#fff; font-size:15px;
           border:1px solid var(--linea); border-radius:10px; overflow:hidden; }
   th,td { padding:9px 11px; border-bottom:1px solid var(--linea); text-align:left; }
@@ -304,17 +305,17 @@ def pagina_provincia(datos, resumen, fecha, vecinas):
 
     if resumen["municipios"]:
         p.append(f"<h2>Dónde hay más oferta en {prov}</h2>")
-        p.append("<table><thead><tr><th>Municipio</th><th class='num'>Inmuebles</th>"
+        p.append("<div class='tabla-scroll'><table><thead><tr><th>Municipio</th><th class='num'>Inmuebles</th>"
                  "<th class='num'>Desde</th></tr></thead><tbody>")
         for municipio, precios in resumen["municipios"]:
             p.append(f"<tr><td>{html.escape(municipio)}</td>"
                      f"<td class='num'>{len(precios)}</td>"
                      f"<td class='num'>{euros(min(precios))}</td></tr>")
-        p.append("</tbody></table>")
+        p.append("</tbody></table></div>")
 
     if resumen["ejemplos"]:
         p.append(f"<h2>Algunos ejemplos en {prov}</h2>")
-        p.append("<table><thead><tr><th>Municipio</th><th>Vendedor</th>"
+        p.append("<div class='tabla-scroll'><table><thead><tr><th>Municipio</th><th>Vendedor</th>"
                  "<th class='num'>Precio</th><th class='num'>Capital de entrada</th>"
                  "</tr></thead><tbody>")
         for f in resumen["ejemplos"]:
@@ -322,7 +323,7 @@ def pagina_provincia(datos, resumen, fecha, vecinas):
                      f"<td><span class='tag'>{html.escape(f['fuente'] or '—')}</span></td>"
                      f"<td class='num'>{euros(f['precio_num'])}</td>"
                      f"<td class='num'>{euros(f['capital_num'])}</td></tr>")
-        p.append("</tbody></table>")
+        p.append("</tbody></table></div>")
         p.append('<div class="aviso">El <b>capital de entrada</b> es lo que sale de tu '
                  'bolsillo: entrada, impuestos, notaría y una reforma estimada. Dentro del '
                  'explorador tienes además la rentabilidad neta, el cash-on-cash, el '
@@ -331,11 +332,11 @@ def pagina_provincia(datos, resumen, fecha, vecinas):
 
     if resumen["fuentes"]:
         p.append(f"<h2>De dónde salen los inmuebles de {prov}</h2>")
-        p.append("<table><thead><tr><th>Fuente</th><th class='num'>Inmuebles</th></tr>"
+        p.append("<div class='tabla-scroll'><table><thead><tr><th>Fuente</th><th class='num'>Inmuebles</th></tr>"
                  "</thead><tbody>")
         for fuente, n in resumen["fuentes"]:
             p.append(f"<tr><td>{html.escape(fuente)}</td><td class='num'>{n}</td></tr>")
-        p.append("</tbody></table>")
+        p.append("</tbody></table></div>")
 
     if vecinas:
         p.append("<h2>Otras provincias</h2><ul class='otras'>")
@@ -380,7 +381,7 @@ def pagina_indice(resumenes, fecha):
     p.append(f'<p class="sub">{total} inmuebles localizados en toda España a partir de '
              f'fuentes públicas, con el capital de entrada y la rentabilidad ya '
              f'calculados. Escaneo del {fecha}.</p>')
-    p.append("<table><thead><tr><th>Provincia</th><th class='num'>Inmuebles</th>"
+    p.append("<div class='tabla-scroll'><table><thead><tr><th>Provincia</th><th class='num'>Inmuebles</th>"
              "<th class='num'>Desde</th><th class='num'>Municipios</th></tr>"
              "</thead><tbody>")
     for datos, r in sorted(resumenes, key=lambda x: -x[1]["total"]):
@@ -389,7 +390,7 @@ def pagina_indice(resumenes, fecha):
                  f'<td class="num">{r["total"]}</td>'
                  f'<td class="num">{euros(r["precio_min"])}</td>'
                  f'<td class="num">{r["n_municipios"]}</td></tr>')
-    p.append("</tbody></table>")
+    p.append("</tbody></table></div>")
     p.append('<a class="cta" href="/#alta">Crear mi acceso gratis — explora toda España</a>')
     p.append("</main>")
     p.append(PIE)
@@ -398,6 +399,7 @@ def pagina_indice(resumenes, fecha):
 
 def escribir_sitemap(slugs, hoy):
     fijas = ["/", "/explorar.html", "/provincias.html",
+             "/precios.html", "/valorar.html",
              "/privacidad.html", "/aviso-legal.html", "/cookies.html"]
     lineas = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

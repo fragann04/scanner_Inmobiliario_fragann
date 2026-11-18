@@ -11,6 +11,8 @@ Allow: /privacidad.html
 Allow: /cookies.html
 Allow: /provincias.html
 Allow: /provincia-
+Allow: /precios.html
+Allow: /valorar.html
 
 Disallow: /cuentas/
 Disallow: /acceso.html
@@ -18,8 +20,6 @@ Disallow: /gracias.html
 Disallow: /ampliar.html
 Disallow: /generar-enlace.html
 Disallow: /marcador.html
-Disallow: /valorar.html
-Disallow: /precios.html
 Disallow: /explorador-
 
 Sitemap: https://www.scannerinmobiliario.com/sitemap.xml
